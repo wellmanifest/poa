@@ -6,8 +6,8 @@
   "grants_execution_authority": false,
   "operations": [
     {
-      "id": "run_all",
-      "name": "run_all",
+      "id": "poa_run_all",
+      "name": "poa_run_all",
       "uri": "proc://wellmanifest-poa/conformance/run-all/v1",
       "desc": "Run all read-only POA v1/v2 conformance and adversarial checks.",
       "effects": ["read"],
@@ -45,8 +45,8 @@
       }
     },
     {
-      "id": "validate_request",
-      "name": "validate_request",
+      "id": "poa_validate_request",
+      "name": "poa_validate_request",
       "uri": "proc://wellmanifest-poa/validate/request/v1",
       "desc": "Validate a POA execution request fail-closed against contracts.",
       "effects": ["pure"],
