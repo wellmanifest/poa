@@ -1,0 +1,184 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-poa",
+  "repository": "https://github.com/wellmanifest/poa",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "run_all",
+      "name": "run_all",
+      "uri": "proc://wellmanifest-poa/conformance/run-all/v1",
+      "desc": "Run all read-only POA v1/v2 conformance and adversarial checks.",
+      "effects": ["read"],
+      "runtimeRef": "standard/conformance.py:run_all",
+      "tags": ["poa", "conformance"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "validate_process",
+      "name": "validate_process",
+      "uri": "proc://wellmanifest-poa/validate/process/v1",
+      "desc": "Validate a POA process definition fail-closed against contracts.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/conformance.py:validate_process",
+      "tags": ["poa", "process", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["contracts", "value"],
+        "properties": {
+          "contracts": {"type": "object"},
+          "value": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "validate_request",
+      "name": "validate_request",
+      "uri": "proc://wellmanifest-poa/validate/request/v1",
+      "desc": "Validate a POA execution request fail-closed against contracts.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/conformance.py:validate_request",
+      "tags": ["poa", "request", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["contracts", "value"],
+        "properties": {
+          "contracts": {"type": "object"},
+          "value": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "validate_operation",
+      "name": "validate_operation",
+      "uri": "proc://wellmanifest-poa/operation/validate/v1",
+      "desc": "Validate a POA operation contract record fail-closed.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/operation_contract.py:validate_operation",
+      "tags": ["poa", "operation", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value"],
+        "properties": {
+          "value": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "operation_sha256",
+      "name": "operation_sha256",
+      "uri": "proc://wellmanifest-poa/operation/sha256/v1",
+      "desc": "Compute the canonical SHA-256 digest of a POA operation contract.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/operation_contract.py:operation_sha256",
+      "tags": ["poa", "operation", "digest"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["operation"],
+        "properties": {
+          "operation": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "string"
+      }
+    },
+    {
+      "id": "run_operation_conformance",
+      "name": "run_operation_conformance",
+      "uri": "proc://wellmanifest-poa/operation/conformance/v1",
+      "desc": "Run all read-only POA operation contract conformance checks.",
+      "effects": ["read"],
+      "runtimeRef": "standard/operation_contract.py:run_operation_conformance",
+      "tags": ["poa", "operation", "conformance"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "validate_urlni_mapping",
+      "name": "validate_urlni_mapping",
+      "uri": "proc://wellmanifest-poa/urlni/validate-mapping/v1",
+      "desc": "Validate an explicit URLNI-to-POA binding mapping entry.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/urlni_binding.py:validate_urlni_mapping",
+      "tags": ["poa", "urlni", "binding"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["contracts", "mapping"],
+        "properties": {
+          "contracts": {"type": "object"},
+          "mapping": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "resolve_urlni_binding",
+      "name": "resolve_urlni_binding",
+      "uri": "proc://wellmanifest-poa/urlni/resolve-binding/v1",
+      "desc": "Resolve an explicit URLNI URI into a typed POA binding without executing effects.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/urlni_binding.py:resolve_urlni_binding",
+      "tags": ["poa", "urlni", "binding", "resolve"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "contracts",
+          "urlni_uri",
+          "operation",
+          "registry",
+          "observation",
+          "grant",
+          "supported_handlers",
+          "now_iso"
+        ],
+        "properties": {
+          "contracts": {"type": "object"},
+          "urlni_uri": {"type": "string"},
+          "operation": {"type": "object"},
+          "registry": {"type": "object"},
+          "observation": {"type": "object"},
+          "grant": {"type": "object"},
+          "supported_handlers": {"type": "array", "items": {"type": "string"}},
+          "now_iso": {"type": "string"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    }
+  ]
+}
