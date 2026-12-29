@@ -16,6 +16,11 @@ except ImportError:
 MAX_FILE_BYTES = _io.MAX_FILE_BYTES
 MAX_JSON_DEPTH = _io.MAX_JSON_DEPTH
 MAX_JSON_INT_DIGITS = _io.MAX_JSON_INT_DIGITS
+MAX_SAFE_IEEE754_INT = _io.MAX_SAFE_IEEE754_INT
+POA_PLAN_PROFILE = _io.POA_PLAN_PROFILE
+POLYCELL_PLAN_PROFILE = _io.POLYCELL_PLAN_PROFILE
+POLYCELL_EXPLICIT_SCHEMA = _io.POLYCELL_EXPLICIT_SCHEMA
+RFC8785_SHARED_VECTORS = _io.RFC8785_SHARED_VECTORS
 SECRET_MATERIAL = _io.SECRET_MATERIAL
 ContractError = _io.ContractError
 QueueContractError = _io.QueueContractError
@@ -27,6 +32,9 @@ load_strict_json = _io.load_strict_json
 canonical = _io.canonical
 digest_text = _io.digest_text
 reject_secret_material = _io.reject_secret_material
+verify_rfc8785_vectors = _io.verify_rfc8785_vectors
+classify_plan_profile = _io.classify_plan_profile
+require_poa_plan_profile = _io.require_poa_plan_profile
 
 __all__ = [
     "ContractError",
@@ -37,9 +45,14 @@ __all__ = [
     "MAX_FILE_BYTES",
     "MAX_JSON_DEPTH",
     "MAX_JSON_INT_DIGITS",
+    "MAX_SAFE_IEEE754_INT",
     "OWNER_ACTOR_RE",
+    "POA_PLAN_PROFILE",
+    "POLYCELL_EXPLICIT_SCHEMA",
+    "POLYCELL_PLAN_PROFILE",
     "QueueContractError",
     "RFC3339_RE",
+    "RFC8785_SHARED_VECTORS",
     "SCOPE_TOKEN_RE",
     "SECRET_MATERIAL",
     "SUBJECT_ACTOR_RE",
@@ -50,6 +63,7 @@ __all__ = [
     "bounded_int",
     "bounded_list",
     "canonical",
+    "classify_plan_profile",
     "digest_text",
     "exact_fields",
     "exact_queue",
@@ -58,6 +72,7 @@ __all__ = [
     "read_regular_utf8",
     "reject_secret_material",
     "require_datetime",
+    "require_poa_plan_profile",
     "require_string",
     "str_choice",
     "strict_bool",
@@ -67,6 +82,7 @@ __all__ = [
     "validate_execution_envelope",
     "validate_observation",
     "validate_safe_uri_segments",
+    "verify_rfc8785_vectors",
 ]
 
 RFC3339_RE = re.compile(
