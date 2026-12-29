@@ -1,0 +1,92 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-023",
+  "summary": "Close all eight DockURI v1 outputSchema contracts and add live Draft 2020-12 tests",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-023/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "standard/dockuri.json",
+    "standard/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "f6689de1b16b7adfecad080ebe3f89fc4c886deb",
+    "targetBranch": "main",
+    "outcome": "Close all 8 outputSchema contracts in standard/dockuri.json with additionalProperties=false, closed anyOf for poa_validate_request, SHA-256 patterns, and execution_authority=false const, and verify all 8 live outputs with Draft 2020-12 conformance tests.",
+    "nonGoals": [
+      "Modifying existing POA validators, schemas, or execution rules.",
+      "Granting execution, auto-import, approval, or publication authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Tighten all 8 outputSchema definitions in standard/dockuri.json to closed Draft 2020-12 schemas and add live validation + negative rejection tests in standard/test_dockuri_manifest.py.",
+      "components": [
+        {
+          "name": "dockuri-manifest",
+          "paths": [
+            "standard/dockuri.json",
+            "standard/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Close all 8 outputSchema definitions in standard/dockuri.json."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m json.tool standard/dockuri.json >/dev/null",
+          "ruff check standard/test_dockuri_manifest.py"
+        ],
+        "evidence": "Strict JSON valid and zero ruff errors."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "PYTHONPATH=standard PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s standard -p 'test_*.py' -q",
+          "python3 standard/conformance.py --all >/dev/null"
+        ],
+        "evidence": "All tests pass with live jsonschema Draft 2020-12 validation and conformance passes."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 ./project/governance-check.sh"
+        ],
+        "evidence": "GOV-PASS with 0 errors."
+      }
+    ]
+  }
+}

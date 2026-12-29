@@ -20,7 +20,54 @@
         "properties": {}
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schema", "ok", "checks", "examples"],
+        "properties": {
+          "schema": {"const": "poa.conformance-report/v1"},
+          "ok": {"type": "boolean"},
+          "checks": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "contract_integrity",
+              "closed_json_schema",
+              "gbnf_intersection",
+              "process_dag",
+              "capability_to_uri_binding",
+              "typed_binding_contract",
+              "fresh_observation_contract",
+              "plan_hash_binding",
+              "execution_envelope_binding",
+              "lease_and_terminal_events",
+              "rfc8785_sha256_profile",
+              "receipt_hash_binding",
+              "secret_free_receipt",
+              "adversarial_rejections",
+              "ticket_queue",
+              "operation_contract"
+            ],
+            "properties": {
+              "contract_integrity": {"type": "boolean"},
+              "closed_json_schema": {"type": "boolean"},
+              "gbnf_intersection": {"type": "boolean"},
+              "process_dag": {"type": "boolean"},
+              "capability_to_uri_binding": {"type": "boolean"},
+              "typed_binding_contract": {"type": "boolean"},
+              "fresh_observation_contract": {"type": "boolean"},
+              "plan_hash_binding": {"type": "boolean"},
+              "execution_envelope_binding": {"type": "boolean"},
+              "lease_and_terminal_events": {"type": "boolean"},
+              "rfc8785_sha256_profile": {"type": "boolean"},
+              "receipt_hash_binding": {"type": "boolean"},
+              "secret_free_receipt": {"type": "boolean"},
+              "adversarial_rejections": {"type": "integer", "minimum": 0},
+              "ticket_queue": {"type": "object"},
+              "operation_contract": {"type": "object"}
+            }
+          },
+          "examples": {"type": "object"}
+        }
       }
     },
     {
@@ -41,7 +88,28 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "process_ref",
+          "title",
+          "owner",
+          "input_schema_ref",
+          "output_schema_ref",
+          "policy_refs",
+          "steps"
+        ],
+        "properties": {
+          "schema": {"const": "poa.process/v1"},
+          "process_ref": {"type": "string", "minLength": 1},
+          "title": {"type": "string", "minLength": 1},
+          "owner": {"type": "string", "minLength": 1},
+          "input_schema_ref": {"type": "string", "minLength": 1},
+          "output_schema_ref": {"type": "string", "minLength": 1},
+          "policy_refs": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "steps": {"type": "array", "items": {"type": "object"}}
+        }
       }
     },
     {
@@ -62,7 +130,30 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "anyOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["schema", "operation", "process_ref"],
+            "properties": {
+              "schema": {"const": "poa.request/v1"},
+              "operation": {"const": "inspect"},
+              "process_ref": {"type": "string", "minLength": 1}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["schema", "operation", "process_ref", "input_ref", "input_sha256"],
+            "properties": {
+              "schema": {"const": "poa.request/v1"},
+              "operation": {"const": "plan"},
+              "process_ref": {"type": "string", "minLength": 1},
+              "input_ref": {"type": "string", "minLength": 1},
+              "input_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+            }
+          }
+        ]
       }
     },
     {
@@ -82,7 +173,50 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "operation_id",
+          "uri",
+          "version",
+          "summary",
+          "input_schema",
+          "effects",
+          "lifecycle",
+          "provenance"
+        ],
+        "properties": {
+          "schema": {"const": "poa.operation/v1"},
+          "operation_id": {"type": "string", "minLength": 1},
+          "uri": {"type": "string", "minLength": 1},
+          "version": {"type": "integer", "minimum": 1},
+          "summary": {"type": "string", "minLength": 1},
+          "summary_i18n": {"type": "object"},
+          "keywords": {"type": "array", "items": {"type": "string"}},
+          "input_schema": {"type": "object"},
+          "effects": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "credential_use",
+                "destructive",
+                "external_write",
+                "local_write",
+                "quota_consumption",
+                "read_data",
+                "remote_session"
+              ]
+            }
+          },
+          "risk": {"type": "string", "enum": ["high", "low", "medium"]},
+          "lifecycle": {
+            "type": "string",
+            "enum": ["admitted", "candidate", "deprecated", "quarantined", "retired"]
+          },
+          "provenance": {"type": "object"}
+        }
       }
     },
     {
@@ -102,7 +236,8 @@
         }
       },
       "outputSchema": {
-        "type": "string"
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
       }
     },
     {
@@ -120,7 +255,18 @@
         "properties": {}
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["schema_integrity", "examples", "example_sha256", "adversarial_rejections"],
+        "properties": {
+          "schema_integrity": {"type": "boolean"},
+          "examples": {"type": "integer", "minimum": 0},
+          "example_sha256": {
+            "type": "array",
+            "items": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          },
+          "adversarial_rejections": {"type": "integer", "minimum": 0}
+        }
       }
     },
     {
@@ -141,7 +287,52 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "mapping_id",
+          "urlni_uri",
+          "operation_id",
+          "operation_sha256",
+          "binding_id",
+          "process_uri",
+          "scope",
+          "urn",
+          "origin",
+          "target_ref",
+          "adapter_ref",
+          "effects",
+          "registry_provenance",
+          "inference_mode"
+        ],
+        "properties": {
+          "schema": {"type": "string", "minLength": 1},
+          "mapping_id": {"type": "string", "minLength": 1},
+          "urlni_uri": {"type": "string", "minLength": 1},
+          "operation_id": {"type": "string", "minLength": 1},
+          "operation_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "binding_id": {"type": "string", "minLength": 1},
+          "process_uri": {"type": "string", "minLength": 1},
+          "scope": {"type": "string", "minLength": 1},
+          "urn": {"type": "string", "minLength": 1},
+          "origin": {"type": "string", "minLength": 1},
+          "target_ref": {"type": "string", "minLength": 1},
+          "adapter_ref": {"type": "string", "minLength": 1},
+          "effects": {"type": "array", "items": {"type": "string"}},
+          "registry_provenance": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["registry_id", "revision", "registry_sha256", "recorded_at"],
+            "properties": {
+              "registry_id": {"type": "string", "minLength": 1},
+              "revision": {"type": "integer", "minimum": 1},
+              "registry_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+              "recorded_at": {"type": "string", "minLength": 1}
+            }
+          },
+          "inference_mode": {"type": "string", "minLength": 1}
+        }
       }
     },
     {
@@ -177,7 +368,30 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mapping",
+          "binding",
+          "operation_sha256",
+          "observation_sha256",
+          "registry_sha256",
+          "binding_sha256",
+          "grant_ref",
+          "subject",
+          "execution_authority"
+        ],
+        "properties": {
+          "mapping": {"type": "object"},
+          "binding": {"type": "object"},
+          "operation_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "observation_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "registry_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "binding_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "grant_ref": {"type": "string", "minLength": 1},
+          "subject": {"type": "string", "minLength": 1},
+          "execution_authority": {"const": false}
+        }
       }
     }
   ]
