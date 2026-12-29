@@ -1,0 +1,97 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-020",
+  "summary": "Define explicit registry binding from URLNI operation URIs to typed POA processes (GITHUB-22)",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-020/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "standard/test_urlni_binding.py",
+    "standard/urlni_binding.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "fba71483318b4f1f95e0bd09aaba7a92ab4edcd0",
+    "targetBranch": "main",
+    "outcome": "Add explicit registry binding contract mapping URLNI operation URIs and poa.operation/v1 entries to exactly one typed poa.binding/v1 process, verified against fresh immutable poa.observation/v1 and authenticated poa.effect-grant/v1, with read-only canary and adversarial tests in standard/urlni_binding.py and standard/test_urlni_binding.py (Refs #22).",
+    "nonGoals": [
+      "No edits to standard/conformance.py, standard/operation_contract.py, or standard/poa_plan_receipt.py reserved by active ticket-018.",
+      "No path-shape or catalog inference and no production repair execution."
+    ],
+    "complexity": "M",
+    "estimatedMinutes": 30,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add a zero-dependency pure-stdlib module standard/urlni_binding.py reusing standard.poa_primitives and standard.operation_contract for explicit provenance-bound resolution and read-only canary execution.",
+      "components": [
+        {
+          "name": "urlni-poa-binding",
+          "paths": [
+            "standard/urlni_binding.py",
+            "standard/test_urlni_binding.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add standard/urlni_binding.py exporting MAPPING_SCHEMA, REGISTRY_SCHEMA, GRANT_SCHEMA, CANARY_RECEIPT_SCHEMA, validate_urlni_mapping, validate_effect_grant, resolve_urlni_binding, execute_readonly_canary, example_urlni_ping_binding_bundle, and example_urlni_device_chat_binding_bundle."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 standard/conformance.py --all"
+        ],
+        "evidence": "standard/urlni_binding.py"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -m unittest standard.test_urlni_binding standard.test_rfc8785_and_profiles standard.test_poa_hardening standard.test_operation_contract"
+        ],
+        "evidence": "standard/test_urlni_binding.py"
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "python3 -m pytest -q"
+        ],
+        "evidence": "standard/test_urlni_binding.py"
+      },
+      {
+        "criterion": "AC-04",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-020/intent.json"
+      }
+    ]
+  }
+}
