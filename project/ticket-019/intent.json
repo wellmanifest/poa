@@ -1,0 +1,99 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-019",
+  "summary": "Implement RFC 8785 JCS canonicalization, cross-runtime vectors, and plan profile classifier (GITHUB-23)",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-019/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "standard/poa_io.py",
+    "standard/poa_primitives.py",
+    "standard/test_rfc8785_and_profiles.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "cba52778fcc2d942fe879bc71b13695368c38647",
+    "targetBranch": "main",
+    "outcome": "Upgrade standard/poa_io.py::canonical to true RFC 8785 JCS (ECMA-262 number formatting, -0.0 normalization, UTF-16 code-unit key ordering, strict IEEE 754 binary64 integer check), publish shared Python/Node.js digest vectors, and add explicit POA vs Polycell/mixed plan profile classifiers (Refs #23). Disjoint from foreign ticket-018.",
+    "nonGoals": [
+      "No edits to standard/conformance.py, standard/poa_plan_receipt.py, or schemas reserved by active ticket-018.",
+      "No change to authority admission or single-use receipt semantics."
+    ],
+    "complexity": "M",
+    "estimatedMinutes": 30,
+    "budgets": {
+      "maxImplementationFiles": 3,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Implement RFC 8785 JCS serialization, shared SHA-256 test vectors, and classify_plan_profile/require_poa_plan_profile inside standard/poa_io.py and re-export them from standard/poa_primitives.py so all existing POA validators inherit RFC 8785 JCS immediately without conflicting with ticket-018.",
+      "components": [
+        {
+          "name": "poa-rfc8785-jcs-and-profiles",
+          "paths": [
+            "standard/poa_io.py",
+            "standard/poa_primitives.py",
+            "standard/test_rfc8785_and_profiles.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Export MAX_SAFE_IEEE754_INT, RFC8785_SHARED_VECTORS, verify_rfc8785_vectors, POA_PLAN_PROFILE, POLYCELL_PLAN_PROFILE, POLYCELL_EXPLICIT_SCHEMA, classify_plan_profile, and require_poa_plan_profile from standard/poa_io.py and standard/poa_primitives.py."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 standard/conformance.py --all"
+        ],
+        "evidence": "standard/poa_io.py"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -m unittest standard.test_rfc8785_and_profiles standard.test_poa_hardening standard.test_operation_contract"
+        ],
+        "evidence": "standard/test_rfc8785_and_profiles.py"
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "python3 -m pytest -q"
+        ],
+        "evidence": "standard/test_rfc8785_and_profiles.py"
+      },
+      {
+        "criterion": "AC-04",
+        "commands": [
+          "./project/governance-check.sh"
+        ],
+        "evidence": "project/ticket-019/intent.json"
+      }
+    ]
+  }
+}
