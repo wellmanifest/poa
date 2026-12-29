@@ -57,8 +57,11 @@ class PoaDockuriManifestTests(unittest.TestCase):
 
         ops = manifest["operations"]
         self.assertEqual(len(ops), 8)
-        self.assertEqual(len({op["id"] for op in ops}), 8)
+        op_ids = {op["id"] for op in ops}
+        self.assertEqual(len(op_ids), 8)
         self.assertEqual(len({op["uri"] for op in ops}), 8)
+        self.assertTrue({"poa_run_all", "poa_validate_request"}.issubset(op_ids))
+        self.assertTrue({"run_all", "validate_request"}.isdisjoint(op_ids))
 
         for op in ops:
             self.assertTrue(op["uri"].startswith("proc://wellmanifest-poa/"))
@@ -88,9 +91,9 @@ class PoaDockuriManifestTests(unittest.TestCase):
         from standard import conformance, operation_contract, urlni_binding
 
         contracts = conformance.Contracts()
-        self.assertTrue(resolved["run_all"]()["ok"])
+        self.assertTrue(resolved["poa_run_all"]()["ok"])
         self.assertTrue(resolved["validate_process"](contracts, conformance.example_process()))
-        self.assertTrue(resolved["validate_request"](contracts, conformance.example_request()))
+        self.assertTrue(resolved["poa_validate_request"](contracts, conformance.example_request()))
 
         op_example = operation_contract.example_operations()[0]
         self.assertTrue(resolved["validate_operation"](op_example))
