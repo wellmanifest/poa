@@ -1,0 +1,97 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-024",
+  "summary": "Add POA URI selection registry and System One decision validator",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-024/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "src/poa_selection.py",
+    "tests/test_poa_selection.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "bdff6c9074e542bd85740800205238089186487b",
+    "targetBranch": "main",
+    "outcome": "Add stdlib-only POA URI selection registry and System One (/v1/decide, https://api.oqllm.com/v1/decide) decision validator in src/poa_selection.py with tests/test_poa_selection.py enforcing REG-SEC-001, REG-AUTH-001, REG-DOM-004, MAX_REMOTE_DECIDE_CANDIDATES=8, NO_MATCH rejection on actionable states, and execution_allowed=false.",
+    "nonGoals": [
+      "Modifying existing standard/ schemas (owned by integration workstream).",
+      "Granting execution, merge, lease, or publication authority."
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 1,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Add src/poa_selection.py reusing existing ecosystem contracts (wellmanifest/registry, wellmanifest/uriprocess, dockuri/urifront, cotutorial System One /v1/decide) with zero new dependencies.",
+      "components": [
+        {
+          "name": "poa-selection",
+          "paths": [
+            "src/poa_selection.py",
+            "tests/test_poa_selection.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Add src/poa_selection.py module (load_selection_registry, PoaSelectionRegistry)."
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the merge commit."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python3 -m pytest -q -o addopts=\"\" tests/test_poa_selection.py"
+        ],
+        "evidence": "Unit tests verify schema, duplicate keys, REG-SEC-001, mutating risk floor, and zero authority flags."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python3 -m pytest -q -o addopts=\"\" tests/test_poa_selection.py"
+        ],
+        "evidence": "Menu excludes mutating effects and caps /v1/decide candidates at 8."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "python3 -m pytest -q -o addopts=\"\" tests/test_poa_selection.py"
+        ],
+        "evidence": "NO_MATCH overridden on actionable states; execution_allowed stays false."
+      },
+      {
+        "criterion": "AC-04",
+        "commands": [
+          "./project/governance-check.sh --actor ci"
+        ],
+        "evidence": "GOV-PASS with 0 errors."
+      }
+    ]
+  }
+}
